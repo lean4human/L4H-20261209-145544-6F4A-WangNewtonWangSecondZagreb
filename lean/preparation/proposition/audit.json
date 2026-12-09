@@ -1,0 +1,133 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "q = 3 and n = N are included. The small-order q = 3 comparisons in §6 are compatible with an eventual assertion.",
+      "clause": "eventual-threshold",
+      "conclusion": "For each qualifying q the proposition requires the entire extremal assertion at all integer orders from one cutoff onward.",
+      "definitions": "N models the cutoff n_q in Conjecture 6.1. The admissible n begin at N and include N itself.",
+      "dependencies": "Only natural-number inequalities and arithmetic express the threshold. Once the lower bounds are imposed, ℕ covers exactly the admissible integer q and n.",
+      "hypotheses": "The target keeps q ≥ 3 and n ≥ N. Raising the paper’s cutoff to max(n_q, q + 2) ensures H_{n,q} is defined and preserves eventual validity.",
+      "nonvacuity": "Every finite cutoff has admissible orders n = N, N + 1, and all subsequent ones. The balanced book supplies a graph at each order.",
+      "quantifiers": "The universal q precedes the existential cutoff N, which precedes the universal order n. One cutoff works at every subsequent order for that q.",
+      "scope_and_credit": "Wang, Newton, and Wang ask for existence in §6, Conjecture 6.1. The fixed TrureTuring bound is a later sufficient witness.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At the first admissible order n = N the same class is quantified over. Any two labelings of one graph yield isomorphic competitors.",
+      "clause": "comparison-class",
+      "conclusion": "The radius inequality and equality characterization therefore apply to every connected simple graph in the class specified in the paper.",
+      "definitions": "A bijection from any n-vertex set to Fin n transports its graph structure, preserving connectedness, edge count, spectrum, and the isomorphism class.",
+      "dependencies": "SimpleGraph supplies undirected loopless adjacency and Fin n supplies the n-element vertex set. The target gives the edge-count formula separately.",
+      "hypotheses": "The two premises on G are connectedness and cyclomatic number q. Finiteness, simplicity, and order n come from SimpleGraph (Fin n).",
+      "nonvacuity": "The explicit order, connectedness and excess conjuncts for H ensure this class has a member, which can be labeled by Fin n.",
+      "quantifiers": "After q and n are fixed, the target quantifies over every simple graph on the n-element type Fin n.",
+      "scope_and_credit": "The comparison class is the one in Conjecture 6.1 with the finite, simple and connected graph convention at the start of §1.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Integer subtraction preserves the sign for all finite graph inputs. In the connected class m ≥ n − 1 and the result is nonnegative.",
+      "clause": "cyclomatic-number",
+      "conclusion": "The equality excess G = (q : ℤ) enforces precisely m − n + 1 = q, with the identical test for H.",
+      "definitions": "edgeFinset.card counts undirected edges once, and Fintype.card V counts vertices. The arithmetic takes place in ℤ.",
+      "dependencies": "The definition uses the finite edge set of a Mathlib SimpleGraph and a Fintype cardinality. It uses no graph classification theorem.",
+      "hypotheses": "The target imposes connectedness exactly where it uses the quantity as the graph’s cyclomatic number in the statement.",
+      "nonvacuity": "The book has one spine edge, 2q common-neighbor edges and one edge per leaf, giving m = n + q − 1.",
+      "quantifiers": "The formula is defined for each finite simple graph and evaluated both on the balanced book and on every qualifying competitor.",
+      "scope_and_credit": "The formula is stated explicitly in §2.1, p. 4. It specifies the parameter q in Conjecture 6.1.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Fin 2 allows only one undirected spine edge, and q = 3 gives three common neighbors. Zero-sized leaf families are represented by empty summands.",
+      "clause": "book-core",
+      "conclusion": "The core has exactly the book’s spine edge and its q two-edge paths through independent common neighbors.",
+      "definitions": "Fin 2 is the spine, Fin q comprises the common neighbors, and the final Fin a and Fin b are the two sets of leaves. hubGraph uses hubAdj as its adjacency.",
+      "dependencies": "The construction uses finite sums and the adjacency, symmetry and looplessness fields of Mathlib’s SimpleGraph.",
+      "hypotheses": "The distinct spine vertices are adjacent. Each common neighbor touches both spines, and all pairs of nonspine vertices are nonadjacent.",
+      "nonvacuity": "The two spine vertices exist for every q, and the core is connected since every common neighbor is adjacent to either spine vertex.",
+      "quantifiers": "For each natural q and each pair of leaf counts, the adjacency definition covers every ordered pair in the finite sum of the four vertex sets.",
+      "scope_and_credit": "This is the book construction in §1, p. 2, used for the conjectured H_{n,q} in §6.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For k = 0 both leaf families are empty. For even k the counts are equal, and for odd k the first count exceeds the second by one.",
+      "clause": "balanced-leaves",
+      "conclusion": "The first leaf family is attached only to spine 0, and the second only to spine 1. Together they implement H_{n,q}.",
+      "definitions": "For k = n − q − 2 ≥ 0, natural division (k + 1) / 2 and k / 2 yields the ceiling and floor halves, respectively.",
+      "dependencies": "Natural-number division implements the rounded halves. hubAdj assigns the two nonempty leaf families to their respective spines whenever present.",
+      "hypotheses": "The cutoff gives q + 2 ≤ N ≤ n, ensuring k is nonnegative and the Lean natural subtractions agree with the paper’s arithmetic.",
+      "nonvacuity": "The two counts sum to k, so adding the two spines and q common neighbors yields exactly n vertices.",
+      "quantifiers": "At each admitted pair of q and n the two leaf counts are determined by n − q − 2 and passed to hubGraph.",
+      "scope_and_credit": "The ceiling and floor split is specified in §1, p. 2. Exchanging the spines preserves the intended isomorphism class.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "With no attached leaves the book core stays connected, has order q + 2, and has 1 + 2q edges, giving excess q.",
+      "clause": "book-feasibility",
+      "conclusion": "The graph whose radius is the upper bound is itself a member of the optimization class up to vertex relabeling.",
+      "definitions": "The cardinality is that of H’s vertex type. Connectedness and the integer excess are checked for this same graph.",
+      "dependencies": "The three properties use the finite sum vertex set, the explicit adjacency and Mathlib’s graph-connectedness predicate.",
+      "hypotheses": "The order condition n ≥ q + 2 is ensured by the cutoff. The three conjuncts themselves are obligations of the target.",
+      "nonvacuity": "Every leaf and common neighbor has a path to the connected spine. The edge count and the vertex count certify a feasible comparison graph.",
+      "quantifiers": "For each admitted q and n the three conjuncts hold for the particular graph H set to balancedBook n q, before quantification over competitors.",
+      "scope_and_credit": "These conjuncts spell out the feasibility implicit in the authors’ claim that H_{n,q} is the unique maximizing graph.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The diagonal and all nonedges have zero entries by looplessness and the else branch. On edges the endpoint degrees are positive.",
+      "clause": "zagreb-matrix",
+      "conclusion": "The Lean matrix is the paper’s D(G)A(G)D(G) with weight d_u d_v on each adjacent pair and zero on each nonedge.",
+      "definitions": "The real adjacency matrix has entries 1 on an edge and 0 elsewhere. Multiplying by the two diagonal degree factors gives the displayed Lean entry.",
+      "dependencies": "The definition uses the Mathlib graph degree, its real cast, an adjacency test, and a real matrix indexed by the graph vertices.",
+      "hypotheses": "Undirected adjacency and the finite vertex set supply the required graph structure. No separate weight hypothesis is added to the competitor class.",
+      "nonvacuity": "The balanced book contains a spine edge, whose two positive degrees give a positive matrix entry at every admissible order.",
+      "quantifiers": "For each finite simple graph, the entry formula applies to every ordered pair of vertices u and v.",
+      "scope_and_credit": "The entry formula is in §1, p. 2. It fixes the second Zagreb weight f(x,y) = xy used in Conjecture 6.1.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The Perron–Frobenius identification applies to nonnegative symmetric matrices and covers the possible zero spectrum of a zero matrix.",
+      "clause": "spectral-radius",
+      "conclusion": "The finite spectral radius converted to a real number equals the paper’s largest eigenvalue ρ(G), on either side of the inequality.",
+      "definitions": "Lean takes the spectral radius of the complexification. Symmetry makes the eigenvalues real, and entrywise nonnegativity makes the largest eigenvalue attain the maximum modulus.",
+      "dependencies": "The target uses Mathlib spectralRadius on a finite complex matrix and its finite real value. The paper uses the equivalent nonnegative symmetric matrix interpretation.",
+      "hypotheses": "Nonnegativity follows from multiplying endpoint degrees, and symmetry follows from undirected adjacency and the commutativity of real multiplication.",
+      "nonvacuity": "The target compares matrices of order n ≥ q + 2 ≥ 5, so their finite spectra and the maximal eigenvalues have the intended nonempty setting.",
+      "quantifiers": "The same radius definition is applied to H and to every G in the comparison, independently of the vertex labels.",
+      "scope_and_credit": "The identification of the largest eigenvalue with the spectral radius is explicit in §1, p. 2.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The inequality is weak and includes equality, in particular for any labeling of H and at the cutoff order itself.",
+      "clause": "maximality",
+      "conclusion": "The inequality bounds each competitor’s radius above by H’s radius, so the feasible H attains the largest radius.",
+      "definitions": "Both sides use the identical second Zagreb radius function, with G the competitor and H the fixed balanced book at these parameters.",
+      "dependencies": "This clause uses a real inequality and the shared graph radius definition plus the order, connectedness, and excess of H.",
+      "hypotheses": "The comparison assumes the graph class restrictions on G. Feasibility of H is supplied by the preceding conjuncts.",
+      "nonvacuity": "The balanced book’s order and excess make a labeling of it an actual member of the class, so the upper bound is attained.",
+      "quantifiers": "At each n above the cutoff for q, the inequality is required for every connected graph of order n and excess q.",
+      "scope_and_credit": "The maximizing direction directly expresses “largest second Zagreb spectral radius” in Conjecture 6.1.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Different labelings or interchanging the spine names preserve the relevant isomorphism class. Such graphs have equality whenever they represent H.",
+      "clause": "uniqueness-up-to-isomorphism",
+      "conclusion": "Equality of radii forces graph isomorphism. In the reverse direction, an isomorphism permutes the matrix indices and therefore preserves the spectral radius.",
+      "definitions": "Nonempty (G ≃g H) means that some adjacency-preserving bijection exists between their vertex sets.",
+      "dependencies": "An isomorphism preserves adjacency and degree, so it reindexes the two Zagreb matrices by permutation similarity and preserves their spectra.",
+      "hypotheses": "G belongs to the connected order-n class of excess q, and H has already been asserted to belong to the same class up to labeling.",
+      "nonvacuity": "The model can be relabeled on Fin n. This gives an isomorphism witness for a qualifying competitor and realizes the equality case.",
+      "quantifiers": "The equality characterization holds for every qualifying competitor at every admitted n and q.",
+      "scope_and_credit": "This realizes the “unique graph” of Conjecture 6.1 as one isomorphism class. The pinned TrureTuring endpoint states both directions explicitly.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "a70e9e7e5ff4a8d45324b3446bc9543db9dcf84e369790143b56c5b864702b4f",
+  "repository": "lean4human/L4H-20261209-145544-6F4A-WangNewtonWangSecondZagreb",
+  "reviewer_operation": "site-review-GkPekYxo3dxZt7DzBygT0Hti0DQg-0E-kmNkRSQl2ck",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The frozen manuscript and target jointly cover every mathematical part of Conjecture 6.1, including the q-dependent eventual cutoff, the full connected simple class at every admitted order, feasibility of the prescribed book, the degree-product spectral comparison, and uniqueness up to isomorphism. Sections 1 and 2.1 supply the definitions. Raising the cutoff to q + 2 matches the construction’s domain. Isomorphism preserves the second Zagreb spectrum by reindexing, giving the reverse equality implication. The larger weighted families in the final paragraph of §6 are further questions with their own scope.",
+  "source_digest": "532d6ef2802cb6cc150bb59e69d8b1508f0d266d1b9c4776887340c4b901b865",
+  "target_id": "proposition"
+}
