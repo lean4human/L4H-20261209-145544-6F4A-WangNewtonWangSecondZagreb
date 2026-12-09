@@ -1,0 +1,131 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For every integer \\(q\\ge 3\\), does there exist an integer \\(N\\ge q+2\\) such that, for every integer \\(n\\ge N\\),",
+      "id": "eventual-threshold",
+      "lean_fragment": "∀ q : ℕ, 3 ≤ q →\n    ∃ N : ℕ, q + 2 ≤ N ∧ ∀ n : ℕ, N ≤ n →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "among connected simple graphs of order \\(n\\) with cyclomatic number \\(q\\)",
+      "id": "comparison-class",
+      "lean_fragment": "∀ G : SimpleGraph (Fin n), G.Connected → L4HSecondZagreb.excess G = (q : ℤ) →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For a connected graph \\(G\\) with \\(n\\) vertices and \\(m\\) edges, its cyclomatic number is \\(m-n+1\\).",
+      "id": "cyclomatic-number",
+      "lean_fragment": "exact (G.edgeFinset.card : ℤ) - (Fintype.card V : ℤ) + 1",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "take two adjacent spine vertices and \\(q\\) independent vertices each adjacent to both spine vertices.",
+      "id": "book-core",
+      "lean_fragment": "  Fin 2 ⊕ (Fin q ⊕ (Fin a ⊕ Fin b))\n\ndef L4HSecondZagreb.hubAdj {q a b : ℕ} :\n    L4HSecondZagreb.BookVertex q a b → L4HSecondZagreb.BookVertex q a b → Prop\n  | .inl i, .inl j => i ≠ j\n  | .inl _, .inr (.inl _) => True\n  | .inr (.inl _), .inl _ => True\n  | .inl i, .inr (.inr (.inl _)) => i = 0\n  | .inr (.inr (.inl _)), .inl i => i = 0\n  | .inl i, .inr (.inr (.inr _)) => i = 1\n  | .inr (.inr (.inr _)), .inl i => i = 1\n  | .inr _, .inr _ => False",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Attach \\(\\lceil(n-q-2)/2\\rceil\\) new leaves to the first spine vertex and \\(\\lfloor(n-q-2)/2\\rfloor\\) new leaves to the second.",
+      "id": "balanced-leaves",
+      "lean_fragment": "def L4HSecondZagreb.upperLeaves (n q : ℕ) : ℕ := (n - q - 2 + 1) / 2\n\ndef L4HSecondZagreb.lowerLeaves (n q : ℕ) : ℕ := (n - q - 2) / 2\n\n/-- The paper's graph H_{n,q}, used for n ≥ q + 2. -/\ndef L4HSecondZagreb.balancedBook (n q : ℕ) :\n    SimpleGraph (L4HSecondZagreb.BookVertex q\n      (L4HSecondZagreb.upperLeaves n q) (L4HSecondZagreb.lowerLeaves n q)) :=\n  L4HSecondZagreb.hubGraph q\n    (L4HSecondZagreb.upperLeaves n q) (L4HSecondZagreb.lowerLeaves n q)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The Lean target asserts that \\(H_{n,q}\\) has order \\(n\\), is connected and has cyclomatic number \\(q\\)",
+      "id": "book-feasibility",
+      "lean_fragment": "Fintype.card (L4HSecondZagreb.BookVertex q\n        (L4HSecondZagreb.upperLeaves n q) (L4HSecondZagreb.lowerLeaves n q)) = n ∧\n      H.Connected ∧ L4HSecondZagreb.excess H = (q : ℤ) ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Its \\((u,v)\\)-entry is \\(d_ud_v\\) on an edge and zero otherwise.",
+      "id": "zagreb-matrix",
+      "lean_fragment": "noncomputable def L4HSecondZagreb.matrix {V : Type*} [Fintype V]\n    (G : SimpleGraph V) : Matrix V V ℝ := by\n  classical\n  exact fun u v => if G.Adj u v then (G.degree u : ℝ) * (G.degree v : ℝ) else 0",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Write \\(\\rho(G)\\) for the largest eigenvalue of \\(Z(G)\\), which equals its spectral radius because the matrix is nonnegative and symmetric.",
+      "id": "spectral-radius",
+      "lean_fragment": "noncomputable def L4HSecondZagreb.radius {V : Type*} [Fintype V] [DecidableEq V]\n    (G : SimpleGraph V) : ℝ :=\n  (spectralRadius ℂ ((L4HSecondZagreb.matrix G).map (algebraMap ℝ ℂ))).toReal",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "\\rho(G)\\le \\rho(H_{n,q}), \\qquad\n\\rho(G)=\\rho(H_{n,q}) \\ \\Longleftrightarrow\\ G\\cong H_{n,q}.",
+      "id": "maximality",
+      "lean_fragment": "L4HSecondZagreb.radius G ≤ L4HSecondZagreb.radius H ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "\\rho(G)=\\rho(H_{n,q}) \\ \\Longleftrightarrow\\ G\\cong H_{n,q}.",
+      "id": "uniqueness-up-to-isomorphism",
+      "lean_fragment": "(L4HSecondZagreb.radius G = L4HSecondZagreb.radius H ↔ Nonempty (G ≃g H))",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-bdafeb33a23160124bb61587af43b271daee7d27",
+  "reading": {
+    "en": {
+      "contribution": "The frozen proposition gives the eventual statement for every fixed q ≥ 3. It encodes the balanced book and Zagreb matrix, establishes membership of the model in the comparison class as a proof obligation, and requires an upper bound with equality exactly up to graph isomorphism.",
+      "credit": "Juan Wang, Tony Newton, and Genjie Wang formulated Conjecture 6.1 and proved the separate cases of cyclomatic numbers 0, 1, and 2 in Theorem 1.1 of arXiv:2611.05057v2. The later TrureTuring declaration balancedHubGraph_unique_maximizer gives a sufficient order threshold and the full comparison for q ≥ 3.",
+      "motivation": "Theorem 1.1 classifies maximum second Zagreb radius for trees, unicyclic graphs, and bicyclic graphs. The examples of cyclomatic number three in §6 motivate asking whether the balanced book eventually becomes the unique maximizer for each larger cyclomatic number.",
+      "statement": "For every integer \\(q\\ge 3\\), does there exist an integer \\(N\\ge q+2\\) such that, for every integer \\(n\\ge N\\), the balanced book \\(H_{n,q}\\) is the unique maximizer up to isomorphism of the second Zagreb spectral radius among connected simple graphs of order \\(n\\) with cyclomatic number \\(q\\)?\n\nThe Lean target asserts that \\(H_{n,q}\\) has order \\(n\\), is connected and has cyclomatic number \\(q\\), and that every graph \\(G\\) in the comparison class satisfies\n\\[\n\\rho(G)\\le \\rho(H_{n,q}), \\qquad\n\\rho(G)=\\rho(H_{n,q}) \\ \\Longleftrightarrow\\ G\\cong H_{n,q}.\n\\]",
+      "title": "The balanced book as the eventual unique second Zagreb maximizer (Wang–Newton–Wang, Conjecture 6.1)"
+    },
+    "zh": {
+      "contribution": "冻结命题逐一量化每个圈秩 q ≥ 3，定义平衡书图与第二 Zagreb 矩阵，并要求证明平衡书图属于比较类、其谱半径控制全类，以及取等当且仅当图同构。",
+      "credit": "Juan Wang、Tony Newton 与 Genjie Wang 在 arXiv:2611.05057v2 提出猜想 6.1，并在定理 1.1 处理圈秩 0、1、2。后续 TrureTuring 声明 balancedHubGraph_unique_maximizer 给出圈秩至少为三时的充分阈值和完整的极大性刻画。",
+      "motivation": "论文定理 1.1 刻画了树、单圈图和双圈图的第二 Zagreb 谱半径极大图。第 6 节的圈秩三例子引出了猜想 6.1，询问每个更大的固定圈秩在阶数充分大时是否都由平衡书图给出唯一极大图。",
+      "statement": "对每个整数 \\(q\\ge 3\\)，是否存在整数 \\(N\\ge q+2\\)，使得对每个整数 \\(n\\ge N\\)，在所有 \\(n\\) 阶、圈秩为 \\(q\\) 的连通简单图中，平衡书图 \\(H_{n,q}\\) 是第二 Zagreb 谱半径的唯一极大图，其中唯一性按图同构计？\n\nLean 目标断言 \\(H_{n,q}\\) 有 \\(n\\) 个顶点、连通且圈秩为 \\(q\\)，并且比较类中的每个图 \\(G\\) 都满足\n\\[\n\\rho(G)\\le \\rho(H_{n,q}), \\qquad\n\\rho(G)=\\rho(H_{n,q}) \\ \\Longleftrightarrow\\ G\\cong H_{n,q}.\n\\]",
+      "title": "平衡书图是充分大阶数下唯一的第二 Zagreb 谱半径极大图（Wang–Newton–Wang 猜想 6.1）"
+    }
+  },
+  "repository": "lean4human/L4H-20261209-145544-6F4A-WangNewtonWangSecondZagreb",
+  "review_scope": {
+    "boundary_cases": "The conjecture includes q = 3 and n = N. The construction is defined beginning at n = q + 2, where both leaf sets are empty. Odd and even leaf totals use the prescribed rounded counts.",
+    "correspondence": {
+      "conclusion": "The book has the required order, connectedness and cyclomatic number. Each comparison gives radius G ≤ radius H and equality if and only if G is isomorphic to H.",
+      "correspondence": "Labeling preserves order, connectedness, cyclomatic number, and the spectrum. Natural quantifiers agree with the source integers above their lower bounds. The book is defined for n ≥ q + 2, which can be enforced by raising any existential cutoff.",
+      "definitions": "SimpleGraph supplies loopless undirected graphs and Fin n labels all graphs of order n. The book has a spine, q independent common neighbors and the two rounded leaf counts. Its integer excess and spectral radius use the same m − n + 1 and degree-product weights as the source.",
+      "hypotheses": "The universal q satisfies q ≥ 3. For each q the existential cutoff satisfies N ≥ q + 2 and every n ≥ N is compared within connected graphs of order n and cyclomatic number q.",
+      "reviewer": "site-review-GkPekYxo3dxZt7DzBygT0Hti0DQg-0E-kmNkRSQl2ck",
+      "scope": "The target formalizes the eventual second Zagreb assertion of Conjecture 6.1. The least threshold, the additional weighted families in §6, and the previously discussed lower-cyclomatic-number cases have their own coordinates.",
+      "source_statement": "arXiv:2611.05057v2, §6, Conjecture 6.1, printed p. 15, asks for a cutoff for every q ≥ 3 such that H_{n,q} uniquely maximizes the second Zagreb spectral radius at every order from that cutoff. Sections 1 and 2.1 specify the graph, matrix, and cyclomatic number."
+    },
+    "dependencies": "The frozen file imports Mathlib and defines its own graph construction, excess, weighted matrix, and radius. The fixed TrureTuring theorem can be cited for the proof after the target is admitted.",
+    "domains": "The admissible integers q and n are positive, so Lean’s ℕ quantifiers preserve them. The signed excess uses ℤ and the radius comparison uses ℝ. The vertex set of H is a finite sum, while Fin n labels the competing graphs.",
+    "nonvacuity": "Every cutoff admits all larger orders. The spine edge connects the book’s core and every remaining vertex attaches to a spine. Its n vertices and n + q − 1 edges provide a graph of excess q at each order.",
+    "preparer": "site-publication-bdafeb33a23160124bb61587af43b271daee7d27",
+    "reviewer": "site-review-GkPekYxo3dxZt7DzBygT0Hti0DQg-0E-kmNkRSQl2ck",
+    "source_sha256": "532d6ef2802cb6cc150bb59e69d8b1508f0d266d1b9c4776887340c4b901b865",
+    "target_digest": "5f889083cfcd65ca697c88ddf2a8c3c599e73bc3b487823932c84a583309bd45"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Juan Wang",
+      "Tony Newton",
+      "Genjie Wang"
+    ],
+    "locator": "arXiv:2611.05057v2, §6, Conjecture 6.1 (printed p. 15). The graph H_{n,q} is defined in §1 (printed p. 2).",
+    "path": "README.md",
+    "prior_credit": "Wang, Newton, and Wang establish the extremal classification for q = 0, 1, 2 in Theorem 1.1. The fixed TrureTuring theorem balancedHubGraph_unique_maximizer proves feasibility, maximality, and uniqueness up to isomorphism for every q ≥ 3 and every n ≥ 10^14(q+1)^2.",
+    "revision": "bdafeb33a23160124bb61587af43b271daee7d27",
+    "sha256": "532d6ef2802cb6cc150bb59e69d8b1508f0d266d1b9c4776887340c4b901b865"
+  },
+  "source_digest": "532d6ef2802cb6cc150bb59e69d8b1508f0d266d1b9c4776887340c4b901b865",
+  "sources": {
+    "README.md": {
+      "sha256": "532d6ef2802cb6cc150bb59e69d8b1508f0d266d1b9c4776887340c4b901b865"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\n/-- The two spine vertices, common neighbors, and leaves at each spine vertex. -/\nabbrev L4HSecondZagreb.BookVertex (q a b : ℕ) :=\n  Fin 2 ⊕ (Fin q ⊕ (Fin a ⊕ Fin b))\n\ndef L4HSecondZagreb.hubAdj {q a b : ℕ} :\n    L4HSecondZagreb.BookVertex q a b → L4HSecondZagreb.BookVertex q a b → Prop\n  | .inl i, .inl j => i ≠ j\n  | .inl _, .inr (.inl _) => True\n  | .inr (.inl _), .inl _ => True\n  | .inl i, .inr (.inr (.inl _)) => i = 0\n  | .inr (.inr (.inl _)), .inl i => i = 0\n  | .inl i, .inr (.inr (.inr _)) => i = 1\n  | .inr (.inr (.inr _)), .inl i => i = 1\n  | .inr _, .inr _ => False\n\ndef L4HSecondZagreb.hubGraph (q a b : ℕ) :\n    SimpleGraph (L4HSecondZagreb.BookVertex q a b) where\n  Adj := L4HSecondZagreb.hubAdj\n  symm := by\n    rintro (i | (i | (i | i))) (j | (j | (j | j)))\n    all_goals simp [L4HSecondZagreb.hubAdj, ne_comm]\n  loopless := by\n    rintro (i | (i | (i | i)))\n    all_goals simp [L4HSecondZagreb.hubAdj]\n\ndef L4HSecondZagreb.upperLeaves (n q : ℕ) : ℕ := (n - q - 2 + 1) / 2\n\ndef L4HSecondZagreb.lowerLeaves (n q : ℕ) : ℕ := (n - q - 2) / 2\n\n/-- The paper's graph H_{n,q}, used for n ≥ q + 2. -/\ndef L4HSecondZagreb.balancedBook (n q : ℕ) :\n    SimpleGraph (L4HSecondZagreb.BookVertex q\n      (L4HSecondZagreb.upperLeaves n q) (L4HSecondZagreb.lowerLeaves n q)) :=\n  L4HSecondZagreb.hubGraph q\n    (L4HSecondZagreb.upperLeaves n q) (L4HSecondZagreb.lowerLeaves n q)\n\n/-- Cyclomatic number for a finite connected graph. -/\nnoncomputable def L4HSecondZagreb.excess {V : Type*} [Fintype V]\n    (G : SimpleGraph V) : ℤ := by\n  classical\n  exact (G.edgeFinset.card : ℤ) - (Fintype.card V : ℤ) + 1\n\n/-- The matrix D(G) A(G) D(G). -/\nnoncomputable def L4HSecondZagreb.matrix {V : Type*} [Fintype V]\n    (G : SimpleGraph V) : Matrix V V ℝ := by\n  classical\n  exact fun u v => if G.Adj u v then (G.degree u : ℝ) * (G.degree v : ℝ) else 0\n\n/-- Spectral radius of the complexified second Zagreb matrix. -/\nnoncomputable def L4HSecondZagreb.radius {V : Type*} [Fintype V] [DecidableEq V]\n    (G : SimpleGraph V) : ℝ :=\n  (spectralRadius ℂ ((L4HSecondZagreb.matrix G).map (algebraMap ℝ ℂ))).toReal\n\n/-- Wang–Newton–Wang, Conjecture 6.1. -/\ndef wishpool_target_prop : Prop :=\n  ∀ q : ℕ, 3 ≤ q →\n    ∃ N : ℕ, q + 2 ≤ N ∧ ∀ n : ℕ, N ≤ n →\n      let H := L4HSecondZagreb.balancedBook n q\n      Fintype.card (L4HSecondZagreb.BookVertex q\n        (L4HSecondZagreb.upperLeaves n q) (L4HSecondZagreb.lowerLeaves n q)) = n ∧\n      H.Connected ∧ L4HSecondZagreb.excess H = (q : ℤ) ∧\n      ∀ G : SimpleGraph (Fin n), G.Connected → L4HSecondZagreb.excess G = (q : ℤ) →\n        L4HSecondZagreb.radius G ≤ L4HSecondZagreb.radius H ∧\n        (L4HSecondZagreb.radius G = L4HSecondZagreb.radius H ↔ Nonempty (G ≃g H))\n",
+    "state": "preparing",
+    "target_digest": "5f889083cfcd65ca697c88ddf2a8c3c599e73bc3b487823932c84a583309bd45"
+  },
+  "target_id": "proposition"
+}
