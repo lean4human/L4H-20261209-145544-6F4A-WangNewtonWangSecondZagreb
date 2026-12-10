@@ -19,9 +19,11 @@ def L4HSecondZagreb.hubGraph (q a b : ℕ) :
     SimpleGraph (L4HSecondZagreb.BookVertex q a b) where
   Adj := L4HSecondZagreb.hubAdj
   symm := by
+    constructor
     rintro (i | (i | (i | i))) (j | (j | (j | j)))
     all_goals simp [L4HSecondZagreb.hubAdj, ne_comm]
   loopless := by
+    constructor
     rintro (i | (i | (i | i)))
     all_goals simp [L4HSecondZagreb.hubAdj]
 
