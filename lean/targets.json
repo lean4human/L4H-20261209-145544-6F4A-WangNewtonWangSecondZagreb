@@ -33,11 +33,11 @@
         "locator": "arXiv:2611.05057v2, §6, Conjecture 6.1 (printed p. 15). The graph H_{n,q} is defined in §1 (printed p. 2).",
         "path": "README.md",
         "prior_credit": "Wang, Newton, and Wang establish the extremal classification for q = 0, 1, 2 in Theorem 1.1. The fixed TrureTuring theorem balancedHubGraph_unique_maximizer proves feasibility, maximality, and uniqueness up to isomorphism for every q ≥ 3 and every n ≥ 10^14(q+1)^2.",
-        "revision": "bdafeb33a23160124bb61587af43b271daee7d27",
-        "sha256": "532d6ef2802cb6cc150bb59e69d8b1508f0d266d1b9c4776887340c4b901b865"
+        "revision": "c0a96e2c552230b06caa36bc6ac9d4c8b2e666ca",
+        "sha256": "23a2a892f2cee1c3dbb475125d5b310307ab5fa8baeaabb6ca1f44687aa4523a"
       },
       "state": "preparing",
-      "target_digest": "5f889083cfcd65ca697c88ddf2a8c3c599e73bc3b487823932c84a583309bd45"
+      "target_digest": "22bbd3c5c5692b27e2c5020c2a1cd11bc6bb9dcc5f8b9350e424bf00c2aa8beb"
     }
   }
 }
