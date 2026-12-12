@@ -24,11 +24,11 @@ To form \(H_{n,q}\) for \(n\ge q+2\), take two adjacent spine vertices and \(q\)
 
 Authors: Juan Wang, Tony Newton, Genjie Wang
 
-Location: arXiv:2611.05057v2, §6, Conjecture 6.1 (printed p. 15). The graph H_{n,q} is defined in §1 (printed p. 2).
+Location: Section Six, Conjecture Six Point One, on printed page fifteen of arXiv:2611.05057v2. Section One on printed page two defines the balanced book.
 
-Wang, Newton, and Wang establish the extremal classification for q = 0, 1, 2 in Theorem 1.1. The fixed TrureTuring theorem balancedHubGraph_unique_maximizer proves feasibility, maximality, and uniqueness up to isomorphism for every q ≥ 3 and every n ≥ 10^14(q+1)^2.
+In Theorem One Point One, Juan Wang, Tony Newton, and Genjie Wang classify the extremal graphs for cyclomatic numbers zero, one, and two. A theorem by the Trureturing contributors in the fixed revision proves that for every fixed cyclomatic number of at least three, the balanced book belongs to the comparison class and maximizes the second Zagreb spectral radius, with equality exactly up to graph isomorphism. The theorem applies whenever the order is at least ten to the fourteenth power multiplied by the square of one more than the cyclomatic number.
 
-Previous manuscript commit: `bdafeb33a23160124bb61587af43b271daee7d27`
+Previous manuscript commit: `c0a96e2c552230b06caa36bc6ac9d4c8b2e666ca`
 
 ## 中文题面
 
@@ -39,6 +39,14 @@ Lean 目标断言 \(H_{n,q}\) 有 \(n\) 个顶点、连通且圈秩为 \(q\)，�
 \rho(G)\le \rho(H_{n,q}), \qquad
 \rho(G)=\rho(H_{n,q}) \ \Longleftrightarrow\ G\cong H_{n,q}.
 \]
+
+## Mathematical value
+
+The conjecture asks whether, for every fixed cyclomatic number of at least three, the balanced book is the unique maximizer up to graph isomorphism of the second Zagreb spectral radius among connected simple graphs once the order is sufficiently large.
+
+## 中文价值说明
+
+这个猜想考察对每个至少为三的固定圈秩，阶数充分大时，平衡书图是否总是第二 Zagreb 谱半径唯一的极大图，唯一性按图同构计。
 
 [Portal preparation and Lean input](lean/preparation/portal-publication/README.md)
 
