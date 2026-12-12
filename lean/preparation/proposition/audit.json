@@ -1,0 +1,109 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "An arbitrary threshold in the source can be raised to the first order at which the book is defined. Orders at the chosen threshold are included.",
+      "clause": "eventual-quantifiers",
+      "conclusion": "Conjecture 6.1 asks for eventual maximality at each fixed cyclomatic number. The quantifier order permits the threshold to depend on that number.",
+      "definitions": "Natural numbers express the paper’s integer parameters because the stated lower bounds force all three values to be nonnegative.",
+      "dependencies": "The normalization of the threshold uses the balanced book domain in Section One together with the final quantifiers in Section Six.",
+      "hypotheses": "The cyclomatic lower bound is three. The manuscript makes the construction domain explicit by requiring the threshold to be at least the cyclomatic number plus two.",
+      "nonvacuity": "There are arbitrarily large natural orders for each fixed cyclomatic number, and the book supplies a feasible graph at each such order.",
+      "quantifiers": "The outer quantifier ranges over every cyclomatic number of at least three. Each such number has its own threshold, after which every order is covered.",
+      "scope_and_credit": "The eventual existence question is Conjecture Six Point One of Juan Wang, Tony Newton, and Genjie Wang. Determining the least threshold is a separate mathematical task.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The threshold ensures a positive vertex count. Disconnected graphs and graphs of a different cyclomatic number are outside the comparison class.",
+      "clause": "finite-simple-comparison-class",
+      "conclusion": "The comparison and equality criterion apply to the whole isomorphism class of each eligible graph and thereby cover all eligible graphs of this order.",
+      "definitions": "A simple graph is undirected and loopless. A labeling identifies the vertices of any graph of the prescribed order with the target’s finite index type.",
+      "dependencies": "Relabeling transports adjacency, preserves the edge count and connectedness, and permutes the rows and columns of the same Zagreb matrix.",
+      "hypotheses": "Connectedness and the prescribed integer cyclomatic number are both explicit hypotheses for each competitor. The finite type fixes its order.",
+      "nonvacuity": "The book is feasible and can be relabeled on the same finite index type, so this class has at least one member at every quantified order.",
+      "quantifiers": "For each order above the threshold, the target compares every simple graph on the indicated finite vertex set that satisfies both graph hypotheses.",
+      "scope_and_credit": "The original graph convention on printed page one and the comparison class of Conjecture Six Point One supply these requirements.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Integer subtraction retains the usual count on connected graphs, including zero for a tree. The comparison in this problem starts at three.",
+      "clause": "cyclomatic-number",
+      "conclusion": "Subtracting the number of vertices from the number of edges and adding one is exactly the paper’s cyclomatic number for these graphs.",
+      "definitions": "The edge finset counts each undirected edge once. The cardinality of the vertex type gives the order. The subtraction and addition use integers.",
+      "dependencies": "This clause uses only the finite edge and vertex counts and the connected graph convention from Section Two Point One.",
+      "hypotheses": "The paper states this formula for connected graphs. The manuscript and the Lean proposition impose connectedness in each application.",
+      "nonvacuity": "The book has one spine edge, two edges per common neighbor, and one edge per leaf, yielding the required cyclomatic number.",
+      "quantifiers": "The cyclomatic calculation is defined on finite graphs and applied to the connected book and to each connected competitor.",
+      "scope_and_credit": "Juan Wang, Tony Newton, and Genjie Wang give the formula in the opening paragraph of Section Two Point One on printed page four.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Diagonal entries vanish by looplessness. Pairs of distinct vertices with no connecting edge also have entry zero.",
+      "clause": "second-zagreb-matrix",
+      "conclusion": "The resulting matrix is exactly the second Zagreb matrix used in the conjecture. Its two degree factors come from the two endpoints of the edge.",
+      "definitions": "The matrix entry is the product of the endpoint degrees on an edge. Every other entry is zero. This gives the diagonal degree scaling of adjacency.",
+      "dependencies": "The entrywise definition matches the matrix product on printed pages one and two and provides the matrix input for the radius definition.",
+      "hypotheses": "Graph adjacency and degree are taken in the same finite simple graph. Undirectedness makes adjacency symmetric across the two indices.",
+      "nonvacuity": "The spine vertices share an edge and have positive degrees, so the book’s Zagreb matrix has a positive entry.",
+      "quantifiers": "For each finite simple graph the definition specifies the real matrix entry for every ordered pair of vertices.",
+      "scope_and_credit": "The source uses the second Zagreb matrix and its spectral radius for the extremal comparison. The scalar second Zagreb index is separate.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Eigenvalues of the real symmetric matrix are real, and a negative eigenvalue with maximum modulus can tie the largest eigenvalue in modulus.",
+      "clause": "spectral-radius",
+      "conclusion": "The largest eigenvalue agrees with the maximum modulus of eigenvalues by nonnegativity and symmetry, giving the same real comparison as in the paper.",
+      "definitions": "The real matrix is mapped to the complex matrices, where the spectral radius is computed, and its finite value is read as a real number.",
+      "dependencies": "The correspondence uses the entrywise Zagreb definition and the nonnegative symmetric spectral facts stated on printed page two.",
+      "hypotheses": "Each finite graph produces a real symmetric matrix with nonnegative entries. Those properties apply to the book and every competitor.",
+      "nonvacuity": "The finite matrices at the admitted orders have a well-defined spectral radius. The book has at least one edge at each such order.",
+      "quantifiers": "The radius is applied to each eligible competitor and to the balanced book at every order after the chosen threshold.",
+      "scope_and_credit": "The paper defines the second Zagreb spectral radius in Section One. The Lean expression uses the spectral radius of that same matrix.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At zero surplus both leaf groups are empty. At odd surplus the first spine takes the extra leaf, and interchanging spines gives an isomorphic book.",
+      "clause": "balanced-book",
+      "conclusion": "The two leaf counts are the ceiling and floor of half the surplus. Their sum equals the surplus and their difference is zero or one.",
+      "definitions": "The vertex sum has four parts. The adjacency cases join the spines, join every common neighbor to both, and join each leaf to its designated spine.",
+      "dependencies": "The construction on printed page two supplies the adjacency and leaf formulas. The symmetry and looplessness proof fields certify simple graph structure.",
+      "hypotheses": "The order is at least the cyclomatic number plus two, so the leaf surplus is nonnegative and the natural subtractions have their ordinary values.",
+      "nonvacuity": "Every nonspine vertex has a neighbor on the spine and the two spines are adjacent, so the construction always supplies a connected graph.",
+      "quantifiers": "At each allowed order and cyclomatic number, the construction specifies two spines, the prescribed common neighbors, and the two leaf groups.",
+      "scope_and_credit": "This is the book defined by Juan Wang, Tony Newton, and Genjie Wang for use in Conjecture Six Point One.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At the minimum order for the book construction, the spine and common neighbors still form a connected graph and contribute the required excess.",
+      "clause": "book-feasibility",
+      "conclusion": "The three feasibility conjuncts certify order, connectedness, and the prescribed cyclomatic number before any comparison with a competitor.",
+      "definitions": "The candidate is the balanced book on its sum of spine, common-neighbor, and leaf vertex sets. The target states its cardinality directly.",
+      "dependencies": "Feasibility follows from the vertex and edge construction, the integer excess formula, and the spine edge that connects the two group centers.",
+      "hypotheses": "The threshold condition permits the book construction, and the two leaf counts together exhaust the available surplus vertices.",
+      "nonvacuity": "The candidate can be relabeled onto the finite index type and then belongs to the quantified class. Thus its maximality describes an attained maximum.",
+      "quantifiers": "At every quantified order the candidate named in the eventual comparison is itself required to have the specified order, connectivity, and excess.",
+      "scope_and_credit": "The original claim calls the book a graph of largest radius in the given class, which entails that the book belongs to the class.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Isomorphism permutes the matrix indices and preserves degrees, so different labelings can reach the same value. The book itself attains that value.",
+      "clause": "maximality-and-uniqueness",
+      "conclusion": "Every eligible radius is at most the book’s radius. Equality forces isomorphism to the book, and any such isomorphism gives equality.",
+      "definitions": "The right hand side of the equality criterion asserts existence of a simple graph isomorphism to the book.",
+      "dependencies": "The converse equality direction uses invariance of the Zagreb matrix spectrum under relabeling, as also used in the fixed upstream declaration.",
+      "hypotheses": "The competitor has the required order, is connected, and has the prescribed cyclomatic number. The preceding conjuncts certify the same conditions for the book.",
+      "nonvacuity": "The feasible book realizes the upper bound, so the equality condition identifies a single isomorphism class of maximizers.",
+      "quantifiers": "For every graph satisfying the two comparison hypotheses, both the inequality and the equality characterization are imposed at the same order.",
+      "scope_and_credit": "Conjecture Six Point One asks for exactly this eventual unique maximizer. The fixed Trureturing theorem gives a sufficient order and proves the positive assertion.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "a7b9daa8cc3a892c34ce87cc1745c400502f6507193327d71386710f49edf18f",
+  "repository": "lean4human/L4H-20261209-145544-6F4A-WangNewtonWangSecondZagreb",
+  "reviewer_operation": "site-review-wyfY-GUlQOq77R9y0DpaVCfe6HNbpcyYmGhmi6TfQLo",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The audit covers the original authors’ entire Conjecture Six Point One, from the fixed cyclomatic number and eventual order quantifiers through the full connected simple comparison class and the attained maximum with uniqueness up to isomorphism. The matrix, radius, excess, and balanced book all use the definitions in Sections One and Two. The lower bound on the threshold enforces the stated construction domain and is obtainable by raising any sufficient threshold. The proved small cyclomatic number cases and the general weight questions have distinct scopes.",
+  "source_digest": "e0ccbf5cdf1b71dba8b33c7ff0c57dd8852a64dd44052dfae0f06c087ec68b38",
+  "target_id": "proposition"
+}
