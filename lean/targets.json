@@ -16,12 +16,12 @@
         "en": {
           "statement": "For every integer \\(q\\ge 3\\), does there exist an integer \\(N\\ge q+2\\) such that, for every integer \\(n\\ge N\\), the balanced book \\(H_{n,q}\\) is the unique maximizer up to isomorphism of the second Zagreb spectral radius among connected simple graphs of order \\(n\\) with cyclomatic number \\(q\\)?\n\nThe Lean target asserts that \\(H_{n,q}\\) has order \\(n\\), is connected and has cyclomatic number \\(q\\), and that every graph \\(G\\) in the comparison class satisfies\n\\[\n\\rho(G)\\le \\rho(H_{n,q}), \\qquad\n\\rho(G)=\\rho(H_{n,q}) \\ \\Longleftrightarrow\\ G\\cong H_{n,q}.\n\\]",
           "title": "The balanced book as the eventual unique second Zagreb maximizer (Wang–Newton–Wang, Conjecture 6.1)",
-          "value": "The conjecture asks whether the balanced book construction governs the maximum second Zagreb spectral radius at every fixed cyclomatic number once the order is sufficiently large."
+          "value": "The conjecture asks whether, for every fixed cyclomatic number of at least three, the balanced book is the unique maximizer up to graph isomorphism of the second Zagreb spectral radius among connected simple graphs once the order is sufficiently large."
         },
         "zh": {
           "statement": "对每个整数 \\(q\\ge 3\\)，是否存在整数 \\(N\\ge q+2\\)，使得对每个整数 \\(n\\ge N\\)，在所有 \\(n\\) 阶、圈秩为 \\(q\\) 的连通简单图中，平衡书图 \\(H_{n,q}\\) 是第二 Zagreb 谱半径的唯一极大图，其中唯一性按图同构计？\n\nLean 目标断言 \\(H_{n,q}\\) 有 \\(n\\) 个顶点、连通且圈秩为 \\(q\\)，并且比较类中的每个图 \\(G\\) 都满足\n\\[\n\\rho(G)\\le \\rho(H_{n,q}), \\qquad\n\\rho(G)=\\rho(H_{n,q}) \\ \\Longleftrightarrow\\ G\\cong H_{n,q}.\n\\]",
           "title": "平衡书图是充分大阶数下唯一的第二 Zagreb 谱半径极大图（Wang–Newton–Wang 猜想 6.1）",
-          "value": "这个猜想考察在任意固定圈秩下，阶数充分大时是否都由平衡书图构造给出第二 Zagreb 谱半径的极大图。"
+          "value": "这个猜想考察对每个至少为三的固定圈秩，阶数充分大时，平衡书图是否总是第二 Zagreb 谱半径唯一的极大图，唯一性按图同构计。"
         }
       },
       "source": {
@@ -30,11 +30,11 @@
           "Tony Newton",
           "Genjie Wang"
         ],
-        "locator": "arXiv:2611.05057v2, §6, Conjecture 6.1 (printed p. 15). The graph H_{n,q} is defined in §1 (printed p. 2).",
+        "locator": "Section Six, Conjecture Six Point One, on printed page fifteen of arXiv:2611.05057v2. Section One on printed page two defines the balanced book.",
         "path": "README.md",
-        "prior_credit": "Wang, Newton, and Wang establish the extremal classification for q = 0, 1, 2 in Theorem 1.1. The fixed TrureTuring theorem balancedHubGraph_unique_maximizer proves feasibility, maximality, and uniqueness up to isomorphism for every q ≥ 3 and every n ≥ 10^14(q+1)^2.",
-        "revision": "c0a96e2c552230b06caa36bc6ac9d4c8b2e666ca",
-        "sha256": "23a2a892f2cee1c3dbb475125d5b310307ab5fa8baeaabb6ca1f44687aa4523a"
+        "prior_credit": "In Theorem One Point One, Juan Wang, Tony Newton, and Genjie Wang classify the extremal graphs for cyclomatic numbers zero, one, and two. A theorem by the Trureturing contributors in the fixed revision proves that for every fixed cyclomatic number of at least three, the balanced book belongs to the comparison class and maximizes the second Zagreb spectral radius, with equality exactly up to graph isomorphism. The theorem applies whenever the order is at least ten to the fourteenth power multiplied by the square of one more than the cyclomatic number.",
+        "revision": "576cb5d7b403a823752bce4a2e12f2fd6b44364c",
+        "sha256": "e0ccbf5cdf1b71dba8b33c7ff0c57dd8852a64dd44052dfae0f06c087ec68b38"
       },
       "state": "preparing",
       "target_digest": "22bbd3c5c5692b27e2c5020c2a1cd11bc6bb9dcc5f8b9350e424bf00c2aa8beb"
