@@ -24,6 +24,30 @@
           "value": "这个猜想考察对每个至少为三的固定圈秩，阶数充分大时，平衡书图是否总是第二 Zagreb 谱半径唯一的极大图，唯一性按图同构计。"
         }
       },
+      "review": {
+        "boundary_cases": "Orders at the selected threshold are included. A zero leaf surplus is allowed in the construction, and at odd surplus exchanging the two spine vertices preserves the isomorphism type.",
+        "correspondence": {
+          "conclusion": "The target specifies that the balanced book is feasible and gives both the radius bound and equality precisely for competitors isomorphic to that book.",
+          "correspondence": "Labeling by a finite index set captures every graph of the prescribed order. Complexifying the degree scaled adjacency matrix gives the same radius as the paper’s largest eigenvalue for a nonnegative symmetric matrix.",
+          "definitions": "Section One defines the matrix, its largest eigenvalue, and the book with its two spine vertices and evenly split leaves. The first paragraph of Section Two Point One defines the cyclomatic number.",
+          "hypotheses": "Competitors are connected finite simple graphs of the prescribed order and cyclomatic number. The order threshold can be raised to ensure the balanced book construction applies.",
+          "reviewer": "site-review-wyfY-GUlQOq77R9y0DpaVCfe6HNbpcyYmGhmi6TfQLo",
+          "scope": "This is the eventual second Zagreb extremal problem of the three original authors. The separate questions about other weight families have their own source coordinates.",
+          "source_statement": "Conjecture Six Point One on printed page fifteen asks whether the balanced book is the unique second Zagreb spectral radius maximizer for each fixed cyclomatic number of at least three once the order is sufficiently large."
+        },
+        "dependencies": "The target uses Mathlib simple graphs, finite cardinality, matrices, and spectral radius, with graph and Zagreb definitions given directly in the frozen target.",
+        "domains": "Cyclomatic numbers and orders are represented by natural numbers within the conjecture bounds. Edge excess is computed in the integers and radius is compared in the reals.",
+        "evidence": {
+          "audit_sha256": "f1f77d62cc5af9a207ee002fb7252b73965f7d9eb4a5177b1390dac16f859a78",
+          "owner_pull_request": 2,
+          "proposal_sha256": "a7b9daa8cc3a892c34ce87cc1745c400502f6507193327d71386710f49edf18f"
+        },
+        "nonvacuity": "For each cyclomatic number every sufficiently large order admits the connected balanced book with that order and excess, and the book supplies an attained radius after relabeling.",
+        "preparer": "site-publication-576cb5d7b403a823752bce4a2e12f2fd6b44364c",
+        "reviewer": "site-review-wyfY-GUlQOq77R9y0DpaVCfe6HNbpcyYmGhmi6TfQLo",
+        "source_sha256": "e0ccbf5cdf1b71dba8b33c7ff0c57dd8852a64dd44052dfae0f06c087ec68b38",
+        "target_digest": "22bbd3c5c5692b27e2c5020c2a1cd11bc6bb9dcc5f8b9350e424bf00c2aa8beb"
+      },
       "source": {
         "authors": [
           "Juan Wang",
@@ -36,7 +60,7 @@
         "revision": "576cb5d7b403a823752bce4a2e12f2fd6b44364c",
         "sha256": "e0ccbf5cdf1b71dba8b33c7ff0c57dd8852a64dd44052dfae0f06c087ec68b38"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "22bbd3c5c5692b27e2c5020c2a1cd11bc6bb9dcc5f8b9350e424bf00c2aa8beb"
     }
   }
